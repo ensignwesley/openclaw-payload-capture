@@ -83,6 +83,8 @@ def live(args, port):
     require(package['name'] == 'openclaw', 'Not an OpenClaw package')
     # This driver is pinned to the configuration/RPC contract of these worked examples.
     require(package['version'] in ('2026.11.10', '2026.11.13'), 'Unsupported published version; do not silently adapt')
+    require(args.issue != '186434' or package['version'] == '2026.11.13',
+            'Historical normalized gate requires the exact published 2026.11.13 release')
     require(args.issue != '211199' or package['version'] == '2026.11.10',
             'Observer export mapping is pinned to 2026.11.10; see examples/211199.md')
     state, work, home = [rig.RUN / n for n in ('state', 'workspace', 'home')]
@@ -224,9 +226,17 @@ def live(args, port):
                         'No trailing runtime carrier observed on this published version')
                 require(data['messages'][-2]['role'] == data['messages'][-1]['role'] == 'user',
                         'Question and runtime carrier not separate trailing user messages')
+        equality = 'NOT CHECKED: normalized historical gate applies only to #186434'
+        if args.issue == '186434':
+            import compare
+            fixture_files('186434')
+            comparison = compare.compare_run(FIXTURES / '186434', rig.RUN, rig.RUN / 'normalized-comparison')
+            require(comparison['passed'], 'non-allowlisted historical difference; see normalized diff')
+            equality = comparison
         return {'mode': 'live-published-gateway' if args.issue != '211199' else 'live-published-observer-builder',
                 'version': package['version'], 'issue': args.issue, 'requests': observations,
-                'historicalByteEquality': 'NOT CLAIMED: date, runtime, paths and versions are not normalized',
+                'historicalByteEquality': 'NOT CLAIMED: fresh raw bodies retain runtime metadata',
+                'normalizedHistoricalEquality': equality,
                 'meaning': 'Captured serialization only. Canned OK is not model behavior, cost or a fix.'}
     finally:
         stop()

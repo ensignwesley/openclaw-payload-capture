@@ -67,10 +67,53 @@ installed dependencies. To use an already installed supported published package:
 python3 capture.py live 186434 --cli /path/to/node_modules/openclaw/openclaw.mjs --node /path/to/node
 ```
 
-A fresh Gateway embeds runtime/date/path information. Its full body **will not**
-match the historical fixture byte-for-byte; this tool does not normalize or hide
-those differences, freeze the clock, or mislabel replay as fresh evidence.
-The output explicitly says `historicalByteEquality: NOT CLAIMED`.
+A fresh Gateway embeds runtime/date/path information. Its full raw body **will not**
+match the historical fixture byte-for-byte. The #186434 live command now also
+prints a **normalized diff for each request**, saves the raw and normalized bytes,
+and **fails unless both diffs are empty**. Replay remains raw byte-identical;
+normalization is never applied to replay or to the unchanged recorder/handler.
+To check a previously captured run (no install or Gateway required):
+
+```sh
+python3 compare.py /path/to/captured-run
+```
+
+### Exact normalization allowlist (#186434 only)
+
+Policy `186434-runtime-v1` replaces only these named scalar slices:
+
+| Field / exact scope | Why it varies |
+| --- | --- |
+| `messages[*].content` or `.content[*].text`, user-role only: leading `[weekday YYYY-MM-DD HH:MM UTC]` immediately before the inbound Conversation info header | Gateway stamps the actual message arrival time. |
+| Same user content, quoted `## Temporal Context\\nCurrent date:` date followed by the unchanged UTC/time instruction | Gateway reports the actual turn date, including its retained history. |
+| `system[0].text`: `Working directory:` plus the matching AGENTS/SOUL/IDENTITY heading and missing-file paths | Every isolated run uses a fresh empty workspace directory. |
+| `system[1].text`: package root before `skills/…/SKILL.md`, `custodian-skills/…/SKILL.md` in location lines and before `docs` in the Docs line | A clone installs the same published package at its own location; skill names, suffixes and descriptions are unchanged. |
+| `system[2].text`, `Runtime:` line, labelled `session=` value | The scenario uses its own synthetic conversation identity. |
+| Same Runtime line, labelled `repo=` value | The checkout directory belongs to the clone, not the historical workspace. |
+| Same Runtime line, labelled `os=` value | Gateway reports the running host kernel/architecture, which may change between runs or hosts. |
+| Same Runtime line, labelled `node=` value | Gateway reports the actual Node binary version used for that run. |
+
+No arbitrary paths, ids, timestamps, version strings, prompt text, message roles,
+tool schemas, cache controls, JSON ordering or whitespace are discarded. The
+comparator retains raw bytes outside those string edits, rejects duplicate keys
+and refuses noncanonical escaping in a normalized scalar. Unsupported format
+changes fail closed rather than broadening the allowlist. It does not normalize
+an OpenClaw release change: the live driver still requires 2026.11.13 for this
+comparison to match its fixture's prompt/schema content.
+
+### Dec 4 versus Dec 10 inspection
+
+The first differing raw byte, **69 (one-based)**, is `F` versus `T` in
+`[Fri 2026-12-04 10:02 UTC]` versus `[Thu 2026-12-10 09:50 UTC]`.
+The messages differ only in inbound clocks and Temporal Context dates. System
+blocks differ in workspace, package and repo paths, session id, and actual host
+runtime metadata: **Linux 6.8.0-151-generic → 6.8.0-155-generic** and
+**Node v24.23.0 → v24.24.0**. Those version changes are explicitly reported, not
+claimed identical or a published-OpenClaw change: both captures use OpenClaw
+2026.11.13. No instruction prose, skill descriptions or tool schemas differed.
+Both retained fresh requests compare equal after only the allowlist above.
+`historicalByteEquality` remains `NOT CLAIMED`; normalized equality is separate.
+
 
 ## Four worked examples
 
