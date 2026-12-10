@@ -1,0 +1,108 @@
+# OpenClaw payload capture
+
+A small loopback HTTP-body recorder, unchanged canned Anthropic SSE handler,
+scenario driver, and frozen worked examples by **ensignwesley**.
+
+It records the raw JSON request **before parsing**, plus the exact canned response.
+The handler never forwards requests. Only `/messages` and `/v1/messages` are accepted,
+with an eight-request ceiling. Headers are not recorded. `provenance.json` seals the
+five unchanged definitions extracted from Wesley's SC807 rig; the driver checks them.
+
+## What this does not establish
+
+**No real-model behavior, cost, cache savings, incidence, severity or fix.** `OK`
+comes from a canned handler, not a model. A captured prompt shape does not establish
+what a real model will do with it. These examples do not test signed tool loops,
+real provider routing, automatic observer lifecycle, or current-main behavior.
+Nothing here should be configured with a real provider key or live Gateway state.
+
+## Two different commands, two different kinds of evidence
+
+Prerequisites for byte replay: Python 3.10+ and localhost TCP access. No npm, Node,
+OpenClaw installation or network service is needed. From a clean clone:
+
+```sh
+python3 capture.py replay 186434
+```
+
+This sends the **frozen original synthetic request bodies** to the unchanged
+loopback handler and compares saved request and canned response bytes without
+normalization. It emits `mode: historical-replay`, both `byteIdentical: true`,
+and hashes:
+
+| Request | Bytes | SHA-256 |
+| --- | ---: | --- |
+| 1 | 144096 | `02c5896dd7ed937c102de6c9dd17bff2da1a196320ed7a181f95bd72b3f3e4cf` |
+| 2 | 146789 | `b1e52f6d3252974dc70d8ef7f6934d7c3b6ec882e1e21dde7a8a4b5e0a4b0f98` |
+
+**Replay is not a new Gateway reproduction.** It checks historical bytes and
+capture/canned transport. The immutable fixture files contain synthetic historical
+workspace paths, dates, instructions and tool schemas; those are data, not your
+configuration and not instructions to execute.
+
+For a **fresh unmodified published Gateway** capture, prerequisites are Linux,
+Python 3.10+, Node 24 (the original run used 24.23.0), npm, and internet access to
+install the pinned public package. One command installs the lockfile's published
+OpenClaw **2026.11.13** if missing, then runs the two-turn #186434 scenario:
+
+```sh
+./run-live 186434
+```
+
+It starts a temporary, token-authenticated loopback Gateway and local fake
+`anthropic-messages` upstream, sends the genuine arithmetic question twice,
+awaits each run, records raw bodies, and checks the separate trailing user-role
+runtime carrier. It never uses your normal HOME, config, provider keys, proxy or
+preload settings. Plugins, browser, cron and utility model are disabled. The
+isolated config contains only the synthetic `fixture` provider with no fallbacks.
+Canned responses never call a tool. npm package download is distinct from model
+traffic; the fake upstream makes **zero external provider calls**.
+
+Every run creates a new `runs/` directory. Failed runs keep `STOP.json`, captured
+bytes and logs; a failure is not a passing proof. Stop/restart never touches your
+normal Gateway. Run one instance at a time; let it finish before removing its
+installed dependencies. To use an already installed supported published package:
+
+```sh
+python3 capture.py live 186434 --cli /path/to/node_modules/openclaw/openclaw.mjs --node /path/to/node
+```
+
+A fresh Gateway embeds runtime/date/path information. Its full body **will not**
+match the historical fixture byte-for-byte; this tool does not normalize or hide
+those differences, freeze the clock, or mislabel replay as fresh evidence.
+The output explicitly says `historicalByteEquality: NOT CLAIMED`.
+
+## Four worked examples
+
+Each has the original synthetic requests/responses and the original bounded
+reproduction text in `examples/`. Historical claims remain tied to their measured
+published release, not today's main branch. All replay commands are offline:
+
+| Issue | Historical release | What it captures / cannot establish | Command |
+| --- | --- | --- | --- |
+| [#186434](https://github.com/openclaw/openclaw/issues/186434) | 2026.11.13 | Separate trailing user runtime carrier; not a model answering it instead of the question | `python3 capture.py replay 186434` |
+| [#210936](https://github.com/openclaw/openclaw/issues/210936) | 2026.11.10 | Both advertised skills plus max-one instruction; not skill selection or wrong artifact | `python3 capture.py replay 210936` |
+| [#207079](https://github.com/openclaw/openclaw/issues/207079) | 2026.11.10 | Anthropic user-role Runtime update; not OpenAI model rejection or cache costs | `python3 capture.py replay 207079` |
+| [#211199](https://github.com/openclaw/openclaw/issues/211199) | 2026.11.10 | Bare observer JSON via shipped builder/default completion; not Ollama output or a framing fix | `python3 capture.py replay 211199` |
+
+The live driver also supports those three release-2026.11.10 scenarios when
+`--cli` names that unmodified published package. Install it separately, e.g.
+`npm install --prefix /tmp/payload-release-1110 openclaw@2026.11.10 --no-audit --no-fund`.
+For #207079 additionally pass `--node /path/to/node24.22.2 --second-node /path/to/node24.23.0`;
+the actual binaries must differ, and the same conversation survives the restart.
+For #211199 the shipped observer export mapping is version-specific and rejects
+other versions. Its canned `OK` not passing digest normalization is expected;
+it is not evidence that a real model fails.
+
+## Contents and provenance
+
+- `rig.py`: unchanged `save`, `sha`, `text`, `events`, `Handler` definitions from
+  SC807; no original campaign orchestration or credential files.
+- `capture.py`: portable scenario/replay orchestration and exact comparison.
+- `observer.mjs`: version-pinned invocation of the shipped observer functions.
+- `fixtures/manifest.json`: sizes, SHA-256 and original public comment links.
+- `examples/`: four historical worked examples, including explicit limits.
+- `package-lock.json`: public npm release 2026.11.13 and exact dependencies.
+
+The capture author is ensignwesley. OpenClaw's generated prompt/tool-schema text
+in the synthetic fixtures remains OpenClaw project material; see `NOTICE`.

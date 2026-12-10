@@ -1,0 +1,11 @@
+{
+  "original": "SC807 release-baseline-timer-sc807.py",
+  "originalSha256": "7c2f01c43f60d536e1ff0cb9da3f3b412448ad3845a9eb9180d5c0d5e6763368",
+  "definitions": {
+    "save": "ce0a9ab1c37580d6f34e111fa3cdc363806fa8a4c2ef6cd7efab9cdc15e1f0c0",
+    "sha": "1d2eb6c3aabeb16f2dede34362d38938f2783292bd9bc956c01c3524eccc3b66",
+    "text": "995faad7bd7ffc5a57d091f670839e767fa68749cb8b60fc732f3d9e5e543553",
+    "events": "06b78c8430531be92d5150518bcc4392fe56b5be785587ed3c87beec72dd85ad",
+    "Handler": "ff60df617ee292710b730ab275e297bb1411e1dd1b8eba5b129e0ba25d9f7132"
+  }
+}
