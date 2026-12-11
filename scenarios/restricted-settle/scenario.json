@@ -1,0 +1,17 @@
+{
+  "currentPublishedVersion": "2026.12.8",
+  "ordinaryMessage": "Synthetic qualification: spawn exactly one isolated subagent for the task below, then invoke sessions_yield. After its genuine completion handoff, report its result.",
+  "spawn": {
+    "task": "Return exactly SYNTHETIC_CHILD_RESULT. Do not call tools.",
+    "label": "Synthetic single-announce child",
+    "runtime": "subagent",
+    "context": "isolated",
+    "model": "fixture/child-fixture",
+    "cleanup": "keep",
+    "runTimeoutSeconds": 150
+  },
+  "versions": [
+    "2026.12.8",
+    "2026.10.33"
+  ]
+}

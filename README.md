@@ -163,3 +163,16 @@ and ordinary inbound turns on the same isolated main session in both orders.
 reviewed release. [Scenario, raw block indexing and measured limitations](scenarios/scheduled-widget/README.md).
 This scenario uses **core** show_widget, no plugin. It compares block text,
 cache markers and tool schemas separately and does not normalize differences.
+
+## Single-subagent completion comparison
+
+```sh
+./run-restricted-settle --version 2026.12.8 --mode tools --out /tmp/settle-baseline
+```
+
+This installs a locked published build, runs one genuine requester spawn/yield and
+child completion on the same isolated main session, and qualifies capture before
+verified delivery. Use `--version 2026.10.33` for the older reviewed build.
+[Scenario, observed counts, raw block comparisons and route caveats](scenarios/restricted-settle/README.md).
+The baseline retains tools on both builds; it does not force a zero-tool policy,
+forge completion provenance, measure real cache costs, or test a mixed batch.
