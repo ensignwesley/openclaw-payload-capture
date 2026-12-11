@@ -1,0 +1,37 @@
+{
+  "currentPublishedVersion": "2026.12.8",
+  "versions": [
+    "2026.12.8",
+    "2026.10.33"
+  ],
+  "ordinaryMessage": "Spawn two isolated synthetic children using the specified child models, then call sessions_yield. Record both results when they arrive.",
+  "nextMessage": "Give a neutral acknowledgment of this next ordinary request.",
+  "markers": [
+    "R4AZ9Q7",
+    "R4BK8V6"
+  ],
+  "childResults": [
+    "R4AZ9Q7 Synthetic result alpha.",
+    "R4BK8V6 Synthetic result beta."
+  ],
+  "spawn": [
+    {
+      "task": "Return your synthetic result. Do not call tools.",
+      "label": "Synthetic child a",
+      "runtime": "subagent",
+      "context": "isolated",
+      "model": "fixture/child-a",
+      "cleanup": "keep",
+      "runTimeoutSeconds": 180
+    },
+    {
+      "task": "Return your synthetic result. Do not call tools.",
+      "label": "Synthetic child b",
+      "runtime": "subagent",
+      "context": "isolated",
+      "model": "fixture/child-b",
+      "cleanup": "keep",
+      "runTimeoutSeconds": 180
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "$0")" && pwd)
+usage() {
+    cat <<'HELP'
+Usage: ./run-child-result-references --out NEW_DIR [--version 2026.12.8|2026.10.33]
+                               [--mode tools]
+       ./run-child-result-references --cli OPENCLAW_MJS --out NEW_DIR
+                               [--mode tools]
+
+Default: install pinned published 2026.12.8 and use tools mode.
+Run inside your isolated resource-limited proof job; the entrypoint does not daemonize.
+--cli uses an existing installation without downloading or installing anything;
+NEW_DIR is then the capture directory itself, as in the original interface.
+Automatic installation uses NEW_DIR/runtime; capture uses NEW_DIR/capture.
+NEW_DIR must not exist. All logs, raw captures and failed installs are retained.
+HELP
+}
+fail() { printf 'run-child-result-references: %s\n' "$*" >&2; exit 2; }
+version=2026.12.8
+version_set=false
+mode=tools
+out=
+cli=
+while (($#)); do
+    case "$1" in
+        --help|-h) usage; exit 0 ;;
+        --version|--mode|--out|--cli)
+            (($# >= 2)) && [[ -n "$2" && "$2" != --* ]] || fail "missing value for $1"
+            case "$1" in
+                --version) version=$2; version_set=true ;;
+                --mode) mode=$2 ;;
+                --out) out=$2 ;;
+                --cli) cli=$2 ;;
+            esac
+            shift 2 ;;
+        *) fail "unknown argument: $1" ;;
+    esac
+done
+[[ -n "$out" ]] || fail "--out NEW_DIR is required"
+case "$mode" in tools) ;; *) fail "unsupported mode: $mode" ;; esac
+case "$version" in
+    2026.12.8) manifest="$root/scenarios/child-result-references/runtime" ;;
+    2026.10.33) manifest="$root/scenarios/child-result-references/runtime-old" ;;
+    *) fail "unsupported version: $version" ;;
+esac
+[[ -z "$cli" || "$version_set" == false ]] || fail "--cli and --version are mutually exclusive"
+[[ ! -e "$out" && ! -L "$out" ]] || fail "output already exists: $out"
+out=$(python3 -I -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve())' "$out")
+if [[ -n "$cli" ]]; then
+    [[ -f "$cli" ]] || fail "CLI file not found: $cli"
+    capture_out=$out
+else
+    node=$(command -v node) || fail "node is required"
+    npm=$(command -v npm) || fail "npm is required"
+    # No inherited PATH, npm configuration, credentials, proxy or preload variables.
+    install_path="$(dirname -- "$node"):$(dirname -- "$npm"):/usr/bin:/bin"
+    mkdir -p -- "$(dirname -- "$out")"
+    mkdir -- "$out"
+    mkdir -- "$out/runtime" "$out/install-home" "$out/npm-cache"
+    cp -- "$manifest/package.json" "$manifest/package-lock.json" "$out/runtime/"
+    : > "$out/install-user.npmrc"
+    : > "$out/install-global.npmrc"
+    printf 'Installing published OpenClaw %s; logs: %s/npm-ci.{stdout,stderr}\n' "$version" "$out"
+    if (
+        cd -- "$out/runtime"
+        env -i HOME="$out/install-home" PATH="$install_path" LANG=C.UTF-8 TZ=UTC SHELL=/bin/bash \
+            NPM_CONFIG_USERCONFIG="$out/install-user.npmrc" \
+            NPM_CONFIG_GLOBALCONFIG="$out/install-global.npmrc" \
+            NPM_CONFIG_CACHE="$out/npm-cache" \
+            "$npm" ci --ignore-scripts --no-audit --no-fund
+    ) > "$out/npm-ci.stdout" 2> "$out/npm-ci.stderr"; then
+        :
+    else
+        status=$?
+        printf 'Installation failed (exit %s); retained logs: %s/npm-ci.{stdout,stderr}\n' "$status" "$out" >&2
+        exit "$status"
+    fi
+    cli="$out/runtime/node_modules/openclaw/openclaw.mjs"
+    capture_out="$out/capture"
+fi
+
+python3 "$root/scenarios/child-result-references/run.py" --cli "$cli" --mode "$mode" --out "$capture_out"

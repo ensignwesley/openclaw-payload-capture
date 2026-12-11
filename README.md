@@ -191,3 +191,18 @@ survival, stored transcript size and compaction evidence.
 Wire image volume is not stored transcript volume: ordinary image attachment
 externalization can leave the reader threshold **unexercised**. Successful capture
 execution is not a passing reader-limit/cache-cost proof.
+
+## Two-child result references
+
+```sh
+./run-child-result-references --version 2026.12.8 --out /tmp/child-references
+```
+
+Two genuine children, one requester yield, a combined completion and the next
+ordinary turn. The report counts each synthetic result marker and full body,
+including exact JSON paths, pending context and delivery state.
+[Scenario](scenarios/child-result-references/README.md) ·
+[Measured results](scenarios/child-result-references/RESULTS.md).
+The prescribed fixture duplicates completion bodies on 2026.10.33, not on
+2026.12.8; neither duplicates them on the next ordinary turn. This is payload
+shape evidence, not provider cost or every possible completion path.
