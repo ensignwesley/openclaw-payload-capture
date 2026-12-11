@@ -176,3 +176,18 @@ verified delivery. Use `--version 2026.10.33` for the older reviewed build.
 [Scenario, observed counts, raw block comparisons and route caveats](scenarios/restricted-settle/README.md).
 The baseline retains tools on both builds; it does not force a zero-tool policy,
 forge completion provenance, measure real cache costs, or test a mixed batch.
+
+## Image-history replay triage
+
+```sh
+./run-anthropic-token-replay --version 2026.12.8 --out /tmp/image-history
+```
+
+Fifteen frozen synthetic image turns plus two plain turns on one session, using
+published builds and a fake loopback Anthropic endpoint. The report compares
+consecutive raw message counts, first-message hashes, bytes, source/image
+survival, stored transcript size and compaction evidence.
+[Fixture, qualification and limits](scenarios/anthropic-token-replay/README.md).
+Wire image volume is not stored transcript volume: ordinary image attachment
+externalization can leave the reader threshold **unexercised**. Successful capture
+execution is not a passing reader-limit/cache-cost proof.

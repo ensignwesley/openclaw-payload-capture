@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "$0")" && pwd)
+scenario="$root/scenarios/anthropic-token-replay"
+out= cli= fixture= version=2026.12.8
+while (($#)); do
+ case "$1" in
+ --help|-h) echo 'Usage: ./run-anthropic-token-replay --out NEW_DIR [--version 2026.12.8|2026.10.33] [--fixture FROZEN_DIR] [--cli OPENCLAW_MJS]'; exit 0;;
+ --out|--version|--fixture|--cli) (($#>=2)) || exit 2; key=${1#--};printf -v "$key" '%s' "$2";shift 2;;
+ *) echo "Unknown argument: $1" >&2;exit 2;;
+ esac
+done
+[[ -n "$out" && ! -e "$out" ]] || { echo '--out must name a new directory' >&2;exit 2; }
+case "$version" in 2026.12.8) manifest="$scenario/runtime";;2026.10.33) manifest="$scenario/runtime-old";;*) exit 2;;esac
+out=$(python3 -I -c 'from pathlib import Path;import sys;print(Path(sys.argv[1]).resolve())' "$out")
+mkdir -p "$out"
+if [[ -z "$fixture" ]]; then
+ fixture="$out/fixture"
+ python3 "$scenario/freeze.py" "$fixture"
+ python3 -I - "$root" "$fixture" <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0,sys.argv[1]);import rig
+Path(sys.argv[2],'response.body').write_bytes(rig.events())
+PY
+fi
+if [[ -z "$cli" ]]; then
+ node=$(command -v node);npm=$(command -v npm)
+ mkdir "$out/runtime" "$out/install-home" "$out/npm-cache"
+ cp "$manifest/package.json" "$manifest/package-lock.json" "$out/runtime/"
+ : > "$out/install-user.npmrc";: > "$out/install-global.npmrc"
+ (
+ cd "$out/runtime"
+ env -i HOME="$out/install-home" PATH="$(dirname "$node"):$(dirname "$npm"):/usr/bin:/bin" LANG=C.UTF-8 TZ=UTC SHELL=/bin/bash \
+ NPM_CONFIG_USERCONFIG="$out/install-user.npmrc" NPM_CONFIG_GLOBALCONFIG="$out/install-global.npmrc" NPM_CONFIG_CACHE="$out/npm-cache" \
+ "$npm" ci --ignore-scripts --no-audit --no-fund
+ ) > "$out/npm-ci.stdout" 2> "$out/npm-ci.stderr"
+ cli="$out/runtime/node_modules/openclaw/openclaw.mjs"
+fi
+python3 "$scenario/run.py" --cli "$cli" --fixture "$fixture" --out "$out/capture"
+python3 "$scenario/qualify.py" --out "$out/capture"

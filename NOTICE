@@ -3,3 +3,5 @@ The synthetic raw request fixtures include generated prompt and tool-schema text
 from OpenClaw published releases 2026.11.10 and 2026.11.13.
 OpenClaw: https://github.com/openclaw/openclaw — MIT License.
 These are historical payload fixtures, not a vendored executable OpenClaw copy.
+reader-bounds.json includes a short limit-definition excerpt from published
+OpenClaw 2026.12.8, under the same MIT License in LICENSE.openclaw.

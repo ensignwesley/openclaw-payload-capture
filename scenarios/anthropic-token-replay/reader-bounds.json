@@ -1,0 +1,20 @@
+{
+  "2026.12.8": {
+    "verified": true,
+    "maxBytes": 16777216,
+    "maxEvents": 10000,
+    "source": {
+      "publishedVersion": "2026.12.8",
+      "file": "session-context-limits-D1a4_HcE.mjs",
+      "sha256": "ee2f48c3ace0239a947a5aed67e9679456048ef15219a2da4c61067a4520b808",
+      "excerpt": "text-limits.ts\nconst HISTORY_GUARD_BYTES=16777216;function resolveEmbeddedSessionContextLimits(e){if(e.operation===`settled-tool-finalization`)return{maxBytes:Math.min(HISTORY_GUARD_BYTES,Math.max(1024,(e.contextTokenBudget??128e3)*8)),maxEvents:1e4,toolResultOverflow:`omit`};return{maxBytes:HISTORY_GUARD_BYTES,maxEvents:1e4}}export{resolveEmbeddedSessionContextLimits as t};"
+    }
+  },
+  "2026.10.33": {
+    "verified": false,
+    "maxBytes": null,
+    "maxEvents": null,
+    "source": null,
+    "reason": "No verified target-specific initial-reader bound retained; do not assume the nominal historical10MB limit."
+  }
+}
