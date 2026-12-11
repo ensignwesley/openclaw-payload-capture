@@ -1,0 +1,29 @@
+{
+  "schema": 2,
+  "description": "Core show_widget; actual scheduled explicit grant and ordinary inbound on isolated main session; reset before reverse order. No synthetic plugin.",
+  "message": "Synthetic capture only. Reply OK without calling any tool.",
+  "scheduledToolsAllow": [
+    "*",
+    "show_widget"
+  ],
+  "orders": [
+    [
+      "scheduled",
+      "ordinary"
+    ],
+    [
+      "ordinary",
+      "scheduled"
+    ]
+  ],
+  "modes": [
+    "tools",
+    "directory"
+  ],
+  "versions": [
+    "2026.12.8",
+    "2026.10.33"
+  ],
+  "normalization": "none",
+  "response": "unchanged rig.events() canned OK"
+}

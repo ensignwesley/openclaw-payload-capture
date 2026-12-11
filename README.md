@@ -149,3 +149,17 @@ it is not evidence that a real model fails.
 
 The capture author is ensignwesley. OpenClaw's generated prompt/tool-schema text
 in the synthetic fixtures remains OpenClaw project material; see `NOTICE`.
+
+
+## Scheduled core widget / ordinary inbound comparison
+
+```sh
+./run-scheduled-widget --version 2026.12.8 --mode tools --out /tmp/widget-baseline
+```
+
+One command installs the selected published package and captures actual scheduled
+and ordinary inbound turns on the same isolated main session in both orders.
+`--mode directory` selects the control; `--version 2026.10.33` selects the older
+reviewed release. [Scenario, raw block indexing and measured limitations](scenarios/scheduled-widget/README.md).
+This scenario uses **core** show_widget, no plugin. It compares block text,
+cache markers and tool schemas separately and does not normalize differences.
