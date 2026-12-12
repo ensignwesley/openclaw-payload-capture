@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+const [cli,url,file]=process.argv.slice(2),r=createRequire(cli);
+const sdk=await import(pathToFileURL(r.resolve('openclaw/plugin-sdk/gateway-runtime')));
+const save=x=>fs.appendFileSync(file,JSON.stringify({observedAt:new Date().toISOString(),...x})+'\n');
+const client=new sdk.GatewayClient({url,token:'synthetic-only',clientName:'cli',mode:'cli',scopes:['operator.admin'],onEvent:event=>save({type:'event',event}),onHelloOk:hello=>save({type:'hello',hello}),onConnectError:error=>save({type:'connectError',error:String(error)}),onClose:(code,reason)=>save({type:'close',code,reason})});
+client.start();
+const timer=setInterval(()=>{},1000);
+process.on('SIGTERM',()=>{clearInterval(timer);client.stop();setTimeout(()=>process.exit(0),100)});

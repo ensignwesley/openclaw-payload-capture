@@ -206,3 +206,17 @@ including exact JSON paths, pending context and delivery state.
 The prescribed fixture duplicates completion bodies on 2026.10.33, not on
 2026.12.8; neither duplicates them on the next ordinary turn. This is payload
 shape evidence, not provider cost or every possible completion path.
+
+### Native local-image tool-result replay
+
+`./run-native-image-result --out /absolute/new/run` runs stock `read` on synthetic
+~1MB noise PNGs, then two plain turns, against loopback fake upstream. See
+[scenario documentation](scenarios/native-image-result/README.md) for frozen
+comparisons and explicit threshold/externalization qualifications. No provider calls.
+
+
+Native-image qualification uses synthetic usage (100 input / 20 output per
+response) against a 200,000-token window. Those counters **can affect compaction
+scheduling**; no observed compaction is fixture-scoped, not a real-provider claim.
+The offline audit fails closed on incomplete or high/unknown usage evidence:
+`./run-native-image-result --review EXISTING_CAPTURE --out NEW_AUDIT.json`.

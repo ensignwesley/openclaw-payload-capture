@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root=$(cd -- "$(dirname -- "$0")" && pwd)
+scenario="$root/scenarios/native-image-result"
+out= cli= fixture= review= version=2026.12.8
+while (($#)); do
+ case "$1" in
+ --help|-h) echo 'Usage: ./run-native-image-result --out NEW_DIR [--version 2026.12.8|2026.10.33] [--fixture FROZEN_DIR] [--cli OPENCLAW_MJS] [--review EXISTING_CAPTURE]';exit 0;;
+ --out|--version|--fixture|--cli|--review) (($#>=2)) || exit 2;key=${1#--};printf -v "$key" '%s' "$2";shift 2;;
+ *)exit 2;;esac
+done
+[[ -n "$out" && ! -e "$out" ]] || { echo '--out must name a new directory' >&2;exit 2; }
+out=$(python3 -I -c 'from pathlib import Path;import sys;print(Path(sys.argv[1]).resolve())' "$out")
+if [[ -n "$review" ]];then
+ python3 "$scenario/review.py" --capture "$review" --out "$out"
+ exit
+fi
+mkdir -p "$out"
+if [[ -z "$fixture" ]];then fixture="$out/fixture";python3 "$scenario/freeze.py" "$fixture";fi
+if [[ -z "$cli" ]];then bash "$scenario/install.sh" "$out" "$version";cli="$out/runtime/node_modules/openclaw/openclaw.mjs";fi
+python3 "$scenario/run.py" --cli "$cli" --fixture "$fixture" --out "$out/capture"
