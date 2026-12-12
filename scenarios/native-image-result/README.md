@@ -1,7 +1,7 @@
 # Native image tool-result replay (synthetic only)
 
-`./run-native-image-result --out /absolute/new/run` installs the locked current
-published release, launches an isolated loopback Gateway and scripted fake
+`./run-native-image-result --out /absolute/new/run` installs pinned published
+OpenClaw 2026.12.8 (not the moving npm latest tag), launches an isolated loopback Gateway and scripted fake
 Anthropic upstream, and calls the public chat.send/agent.wait entry points.
 Use `--version 2026.10.33` for the older comparison, after the current run.
 Use the same `--fixture /absolute/frozen` for comparisons. Tools mode is explicitly
