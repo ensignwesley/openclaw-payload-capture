@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "turns": [
+    {
+      "turn": 1,
+      "message": "ROW3_IMAGE_01",
+      "idempotencyKey": "native-image-v1-01",
+      "file": "noise-01.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "e20e3ed9044443815dcf08b78ee7b4a05a1d6d4cebbe948452b7eca10bd1f057"
+    },
+    {
+      "turn": 2,
+      "message": "ROW3_IMAGE_02",
+      "idempotencyKey": "native-image-v1-02",
+      "file": "noise-02.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "725bd09c0a692637f1cfb290489f5b8632b69d2afb92105bd6e2c31353ef572d"
+    },
+    {
+      "turn": 3,
+      "message": "ROW3_IMAGE_03",
+      "idempotencyKey": "native-image-v1-03",
+      "file": "noise-03.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "795050e913781569c3595c658d0a1c810e4555419de743536323d22ba74c1153"
+    },
+    {
+      "turn": 4,
+      "message": "ROW3_IMAGE_04",
+      "idempotencyKey": "native-image-v1-04",
+      "file": "noise-04.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "c79e4bf57b10181716822e2075dbe584abedb9f347cdfa347f50d3102295b04f"
+    },
+    {
+      "turn": 5,
+      "message": "ROW3_IMAGE_05",
+      "idempotencyKey": "native-image-v1-05",
+      "file": "noise-05.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "d3d7f36290958d802d2e4c53c62e96d4ddadcad457ae8974be622427bbd3d4b6"
+    },
+    {
+      "turn": 6,
+      "message": "ROW3_IMAGE_06",
+      "idempotencyKey": "native-image-v1-06",
+      "file": "noise-06.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "55f52ebe24942ea025ac38cc63227010895ce61e830a41b6b65aeedce4c6e0d7"
+    },
+    {
+      "turn": 7,
+      "message": "ROW3_IMAGE_07",
+      "idempotencyKey": "native-image-v1-07",
+      "file": "noise-07.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "0e219ef4bfd41fe9dbdecc403afceb129d054f8590c93ae418d289229f6b2dba"
+    },
+    {
+      "turn": 8,
+      "message": "ROW3_IMAGE_08",
+      "idempotencyKey": "native-image-v1-08",
+      "file": "noise-08.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "29fd5ab1a18a1ae6f6c6501376cc844f19c4b0ce13a8a0b2f3d69a15dbc74259"
+    },
+    {
+      "turn": 9,
+      "message": "ROW3_IMAGE_09",
+      "idempotencyKey": "native-image-v1-09",
+      "file": "noise-09.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "7c133bc4e80b8db8f374d9bcf305236b52403036d6629f92cf6a4c2bf353c357"
+    },
+    {
+      "turn": 10,
+      "message": "ROW3_IMAGE_10",
+      "idempotencyKey": "native-image-v1-10",
+      "file": "noise-10.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "c396d08030674ea008f6efc823212eb681385ffabdec4684fa17e867cd7fa0f9"
+    },
+    {
+      "turn": 11,
+      "message": "ROW3_IMAGE_11",
+      "idempotencyKey": "native-image-v1-11",
+      "file": "noise-11.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "9b2fd9bc345cdd1818b37f78f8a2e75f05a0796d594192e652630c14eb542148"
+    },
+    {
+      "turn": 12,
+      "message": "ROW3_IMAGE_12",
+      "idempotencyKey": "native-image-v1-12",
+      "file": "noise-12.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "8e355bd49ded86905457376be992ffad7856eaab2d231af0670ee89a50ae13c5"
+    },
+    {
+      "turn": 13,
+      "message": "ROW3_IMAGE_13",
+      "idempotencyKey": "native-image-v1-13",
+      "file": "noise-13.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "422d377e8f679e28cd26cae4ef66c152614337cb5f0fa212bf9916bcb6e74352"
+    },
+    {
+      "turn": 14,
+      "message": "ROW3_IMAGE_14",
+      "idempotencyKey": "native-image-v1-14",
+      "file": "noise-14.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "f4309d33780af006271c21d82c6e87bab773c61e4e9d81088154579bb7b42b5e"
+    },
+    {
+      "turn": 15,
+      "message": "ROW3_IMAGE_15",
+      "idempotencyKey": "native-image-v1-15",
+      "file": "noise-15.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "1dacd9b68eb2198cb75a405bc1eb8432c6c9c4db3e09e016cb3ae278fae30b13"
+    },
+    {
+      "turn": 16,
+      "message": "ROW3_IMAGE_16",
+      "idempotencyKey": "native-image-v1-16",
+      "file": "noise-16.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "94e1cbe4b3ba14d4bc8c89bfc1fc6ec5e327ab5359a0b9a7a589eb2ccce04535"
+    },
+    {
+      "turn": 17,
+      "message": "ROW3_IMAGE_17",
+      "idempotencyKey": "native-image-v1-17",
+      "file": "noise-17.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "5b2caa34754d690c5c08103e3f009b1927afc77aebc5a3a8493020c92e93d260"
+    },
+    {
+      "turn": 18,
+      "message": "ROW3_IMAGE_18",
+      "idempotencyKey": "native-image-v1-18",
+      "file": "noise-18.png",
+      "bytes": 996272,
+      "base64Bytes": 1328364,
+      "sha256": "d2f0f0da38d5e0a4621497db06fc31c135b13791798b1f93b29a9e4927b1f001"
+    },
+    {
+      "turn": 19,
+      "message": "ROW3_PLAIN_19",
+      "idempotencyKey": "native-image-v1-19"
+    },
+    {
+      "turn": 20,
+      "message": "ROW3_PLAIN_20",
+      "idempotencyKey": "native-image-v1-20"
+    }
+  ],
+  "imageTurns": 18,
+  "plainTurns": 2,
+  "contextWindow": 200000,
+  "maxTokens": 2048,
+  "input": [
+    "text",
+    "image"
+  ],
+  "expectedRequests": 38,
+  "hardRequestCeiling": 42,
+  "generatorSha256": "906e2882b7a4f85bc24175fc59f16bc46087dfa035db35f119563344ef23def7",
+  "imageDimensions": [
+    576,
+    576
+  ],
+  "nominalEncodedImageVolume": 23910552,
+  "scenario": "fake tool_use -> stock local read -> ordinary followup; never channel attachments"
+}

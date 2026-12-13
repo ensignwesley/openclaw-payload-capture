@@ -1,0 +1,49 @@
+{
+  "schema": "upgrade-gate-source-profiles-v1",
+  "profiles": [
+    {
+      "id": "published-native-initial16m-v12-10-source-v1",
+      "reviewedReferenceRelease": "2026.12.10",
+      "operation": "embedded normal initial replay (not settled-tool-finalization or Agents API)",
+      "initialMaxBytes": 16777216,
+      "settledMaxBytesAtFixtureBudget": 1600000,
+      "maxEvents": 10000,
+      "contextWindow": 200000,
+      "selectorModule": "session-model-context-read-BIsKK67w.mjs",
+      "selectorExport": "r",
+      "sources": {
+        "session-context-limits-D1a4_HcE.mjs": "ee2f48c3ace0239a947a5aed67e9679456048ef15219a2da4c61067a4520b808",
+        "attempt-BZi8em0O.mjs": "c89ce1927f61757443a401f57d6659dca6e00593bbc2b2d8ba15834b621081c9",
+        "tool-send-receipts-CwaVQXmy.mjs": "96e2975051ecdcf658deaafae332c54844461436908c49db444ad5b5820bc66a",
+        "session-manager-mblRll7L.mjs": "14529ccef80ddd7d7b58226205b00129a30262298b20966f340d8bb31056df00",
+        "session-manager-incognito-Dlt5nbNe.mjs": "95524119703260a6b0b109beb70dc220c9bcf23d5d0e4b6e32e1b80ee425348e",
+        "session-transcript-context-read-D6M7GJOI.mjs": "25dc4b12a3f1c2ffe8a59d0f8c6e4c485419a20b9616a2e67d37bd4b111f5bb7",
+        "session-transcript-hydration-CLBVjYDh.mjs": "07ac38cb640c71972365d1856e98ef1ff32dc5d64289f962964823e017b691dd",
+        "session-actor-memory-owner-DaaDb3ju.mjs": "119f49032f9280583d8b210dd4f3609504c8d46fb00f88716369a99880dd3812",
+        "session-actor-bounded-history-nbvtWaEG.mjs": "2e4e181d691cf4ea7cfd602cede408f9ca60b9f139dd2e9016f55adb08a6844c",
+        "session-bounded-context-selection-CSvZkdUR.mjs": "1995ef56dcee8cebfa59a1cbc9a1a8f4d02a75ecddb5dd28051f78539ef9ce7d",
+        "session-model-context-read-BIsKK67w.mjs": "6df9548fdc2a565a9d0bab1926743525b184f7618c70e6c6d44c86c9329a3f83",
+        "tools-CfrzPA8c.mjs": "e9d6319fc11ff7aed4b36bd06ec98e747b1954f737b10aa55bd0472dca21d87d",
+        "plugin-sdk/gateway-runtime.js": "8a029d92e67eed1741e9e163c74c935cb64649f3382d2a1052e43c053751cce0"
+      },
+      "roles": {
+        "initial bounds (normal16MiB vs settled1.6MB)": "session-context-limits-D1a4_HcE.mjs",
+        "embedded initial session open callsite": "attempt-BZi8em0O.mjs",
+        "createAgentSession initial-context read": "tool-send-receipts-CwaVQXmy.mjs",
+        "SessionManager initial bounded read": "session-manager-mblRll7L.mjs",
+        "SessionManager async/incognito owner": "session-manager-incognito-Dlt5nbNe.mjs",
+        "durable/actor model context routing": "session-transcript-context-read-D6M7GJOI.mjs",
+        "hydration bounds routing": "session-transcript-hydration-CLBVjYDh.mjs",
+        "resident actor model context": "session-actor-memory-owner-DaaDb3ju.mjs",
+        "resident bounded history": "session-actor-bounded-history-nbvtWaEG.mjs",
+        "bounded row selection": "session-bounded-context-selection-CSvZkdUR.mjs",
+        "model context selector/projector": "session-model-context-read-BIsKK67w.mjs",
+        "stock read image acquisition/tool definition": "tools-CfrzPA8c.mjs",
+        "public CLI Gateway client exports": "plugin-sdk/gateway-runtime.js"
+      },
+      "entryPointSha256": "f59773629d9546b5c06aca6e97a566861b0ca976d07aa339af98b0331ce1936e",
+      "publicGatewayExport": "./dist/plugin-sdk/gateway-runtime.js",
+      "qualification": "Only exact reviewed shipped source-chain and entry-point bytes qualify, independent of a version-label allowlist. Changed/missing owners fail closed before synthetic capture."
+    }
+  ]
+}

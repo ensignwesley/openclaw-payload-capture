@@ -220,3 +220,47 @@ response) against a 200,000-token window. Those counters **can affect compaction
 scheduling**; no observed compaction is fixture-scoped, not a real-provider claim.
 The offline audit fails closed on incomplete or high/unknown usage evidence:
 `./run-native-image-result --review EXISTING_CAPTURE --out NEW_AUDIT.json`.
+
+## Upgrade gate: first image row
+
+[`run-upgrade-gate`](scenarios/upgrade-gate/README.md) resolves a published release
+and prints `fixed` / `present` / `inconclusive` plus evidence paths. **Only image-tool
+replay is implemented**; scheduled-widget and duplicate-child rows remain
+inconclusive. Use `--first-row-only` for an explicitly partial gate, never a full
+three-row pass. Any present/inconclusive row exits **1**; driver exit0 alone is not fixed.
+
+```sh
+./run-upgrade-gate --release 2026.12.10 --first-row-only --out /absolute/NEW_DIR
+```
+
+Fresh captures require Linux, Bash, Python3.10+, npm, network access to the npm
+registry, and a compatible Node: published2026.12.10 requires **Node>=24.16.0<25
+or>=26.1.0** (tested24.24.0). Run through your host's disk/memory proof admission;
+this command installs only an isolated ignored-scripts runtime, never the serving
+Gateway. On Wesley's host, the exact resource-gated launch is:
+
+```sh
+/home/jarvis/bin/proof-disk-check --reserve-gib 8 && \
+/home/jarvis/bin/heavy-proof upgrade-image /absolute/checkout -- \
+  /absolute/checkout/run-upgrade-gate --release 2026.12.10 \
+  --first-row-only --out /absolute/NEW_DIR
+```
+
+Published2026.12.10 was measured **present** with the unchanged synthetic18-stock-read,
+20-turn/38-request fixture: exercised16MiB initial replay guard, low reported
+usage, complete compaction absence and20/20 shipped-selector checks. This is not
+provider cost/tokenizer proof or automatic overlay retirement; Chief owns that decision.
+
+Native-v1 captures include a hash-validated relative `capture/frozen-fixture`
+bundle. After moving the evidence directory, dependency-free re-audit needs no
+Node/runtime install (only registry metadata is resolved):
+
+```sh
+./run-upgrade-gate --release 2026.12.10 --first-row-only \
+  --review-image /relocated/evidence/native-run/capture --out /absolute/NEW_AUDIT
+```
+
+Older nonbundled captures can use explicit `--image-fixture /relocated/frozen-dir`;
+manifest and all image hashes must match the immutable frozen receipt and stock
+scenario. Absolute fixture paths embedded in old receipts are never followed
+implicitly. See the [scenario contract and limits](scenarios/upgrade-gate/README.md).

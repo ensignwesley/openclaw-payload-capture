@@ -1,0 +1,112 @@
+{
+  "schema": "upgrade-gate-native-capabilities-v1",
+  "provenance": "Reviewed published native891 source-callchain; native driver at a705da2, docs 0d5de87. No applicability inferred for other releases.",
+  "releases": {
+    "2026.12.8": {
+      "initialMaxBytes": 16777216,
+      "maxEvents": 10000,
+      "contextWindow": 200000,
+      "operation": "embedded normal initial replay (not settled-tool-finalization or Agents API)",
+      "sources": {
+        "attempt-Dz2qbGs5.mjs": "8f6dcb935a3e635a0e1e099e941c70d161a54fd85c83e4b46a95d486d8ffb5f1",
+        "embedded-agent-subscribe-CVzPg65z.mjs": "a70c0027cbf0331fc7f292547f0a5c565f7142e7656feb5ad9c4d02daaaf65c2",
+        "session-actor-bounded-history-COuuWMO_.mjs": "b270d62680e69e2da75288e92970017ea474f6206b29ec4a5feb53207c06bcaa",
+        "session-actor-memory-owner-Btytv2Kv.mjs": "103f871f57903db0561dad8c767d80853a62ebd12ee5b74a7ce6a0975de79edb",
+        "session-bounded-context-selection-B2ZvQlZZ.mjs": "e6cbf3e88825dae7321f577cb8e465e27114ad06b0c0db610b31f68d530d136d",
+        "session-context-limits-D1a4_HcE.mjs": "ee2f48c3ace0239a947a5aed67e9679456048ef15219a2da4c61067a4520b808",
+        "session-manager-D2Z8ISVv.mjs": "9dcb8f6fcd6d21c3f4c852071c0f9af60dc36b364e515f0350e209fa04789233",
+        "session-manager-incognito-DVm5Lt-N.mjs": "c08bef41913f485a1987fa9536dc5ff2938a26bfcc4725014190190367cb071e",
+        "session-model-context-read-D_YCvZTr.mjs": "60e98698150d719c6e84208f2db1952e1139be6f3ed5e796c933c680a645408a",
+        "session-transcript-context-read-CwBa3mJd.mjs": "470c6fa0aea5388b94b16c8dbf3669c60fc1fad93265ab636ae6650bd0a8f47e",
+        "session-transcript-hydration-BcEIiBge.mjs": "8115fb08f204535df69187a415ff7541b73377d6b3318aa440087bde0041ebfd",
+        "tool-send-receipts-CY4o5yNW.mjs": "ebb74273cd090b4b55c6b64324c0942f0a91fd42fab63b4f24faf36cf3506b3d"
+      }
+    },
+    "2026.10.33": {
+      "initialMaxBytes": 1600000,
+      "maxEvents": 10000,
+      "contextWindow": 200000,
+      "operation": "embedded normal initial replay (not settled-tool-finalization or Agents API)",
+      "sources": {
+        "builtin-openclaw-BbTLAxC_.mjs": "fd2d2007e465a1dd75523e5fc6f05e3f56691197a5ac7822c44875082abfb5e7",
+        "sdk-B5_SSyFI.mjs": "2cd03c00522d18ad9402b9035bfb525195740e802322f381932123ea2615d801",
+        "session-actor-bounded-history-DwqtJ9CU.mjs": "fac905401521b7d457da5432dc3adc58621187a08d68fbc4ddc24f8405d6e1ed",
+        "session-actor-memory-owner-CkKJ1U2w.mjs": "226964794c8d56140e2464f6e2d76766a8eaf24750f8411e35f682729fdd1570",
+        "session-manager-m4pC1zB7.mjs": "4ffe45cf9cd5212718553760954e9ff885ea0fd20371a99e014fe2ef841cdb42",
+        "session-manager-reload-B-D5muPB.mjs": "8fd7358c74ef8737e71059bf549fa9b57114cf58bf5b1e63c7b8ab052e6de3ca",
+        "session-model-context-read-B0yj0qxF.mjs": "0bb06e973755efb2d7b4cb0bbcd4b1f6f53293ba17d69aca948e3341bc7e46a6",
+        "session-transcript-context-read-B3sBZUci.mjs": "ad29ee3f90414dea702ec079520aafa746c903de695b4d70a30a03d7968d329b",
+        "session-transcript-hydration-CpLjNHy2.mjs": "2d330cdfbc48e4f8aa7e0f0ecef0f117ff88283624f9d3265db586675aaf289e"
+      }
+    }
+  },
+  "protectedDriverFiles": {
+    "run-native-image-result": "b01a2e6bf41e87db08ea8ea00e36b7cec1dc0bc3cf6880f78c949d1f24c109b7",
+    "scenarios/native-image-result/run.py": "d4912f710b67984bfd199bb14077578d18853fae666f1867d3b81792c67e7cd1",
+    "scenarios/native-image-result/test_native.py": "d56f4beb7a6dec7b2305a0eebfd52aedcded738dfcf8ca2d15d4e8979e74a261",
+    "scenarios/native-image-result/analyze.py": "14c9cca3f8cdaeb8492798855a3ed1a3c34b5b5e28b988913e762de48c1ed9cf",
+    "scenarios/native-image-result/qualify.py": "646a8e14d1c7dd722bcfa373cefc8f33157fb46c5b7516ef2f9ba7c03a09e9c0",
+    "scenarios/native-image-result/review.py": "cbab4001da204c75708538397b09543759f9e0a9f3bef772d523b0814e4e6f2b",
+    "scenarios/native-image-result/freeze.py": "906e2882b7a4f85bc24175fc59f16bc46087dfa035db35f119563344ef23def7",
+    "scenarios/native-image-result/storage.py": "55785938aa9955189b93dbf6823e59d48d6a93c56db7aaf7eab9a0a7a47fb35d",
+    "scenarios/native-image-result/compaction.py": "be655091665b90862851e84142c4e0c3f611888da942725b3ea37cd623f001a2",
+    "scenarios/native-image-result/observe.mjs": "53d89ecb3522a8a2db9aedfff521beb923eb8eb77cdf96b4f6457a5077a516d4",
+    "scenarios/native-image-result/driver.mjs": "85965b7d65b13fc0006cb7791acb13e9283f1a4c9bad00e55a35f99938c8c1e2",
+    "scenarios/native-image-result/install.sh": "9f728596e2938f49d2463673269f8257bd6c2adff35514c768270828a9b898af",
+    "scenarios/native-image-result/README.md": "e092050616f9ee3ff268f1d062a4cc4a5f8a8e52a24f31ee4297b9374c5a0094",
+    "README.md": "3cc44eccf98942960c283ee6d77f949df03e194b1c6c5e0de1325eb8a10adb33",
+    "capture.py": "265b8fed9b6c2b8a71f171380492e6ee6efd8ce6180b1d1134f1e4998fb1a0cd",
+    "rig.py": "17324a5233d2b7d23aa4818dd254b72c4046144ad10b01653f1413ad3ce9561c",
+    "provenance.json": "864d7e9983d10cb99bf5dad5591cbbdeb8681750cc4bbd4f23d1853cc21e75dc",
+    "scenarios/native-image-result/runtime/package-lock.json": "97559e6ad447faff42ab80b8822f7d9511d808d9afb9a0bd2a5659aba2a2becd",
+    "scenarios/native-image-result/runtime/package.json": "cfff5d02c2047d660910ec2e0a434f2844c85c00ac963123027b5b363011a330",
+    "scenarios/native-image-result/runtime-old/package-lock.json": "fa93db499e1a3a1822aae9f075c79042b04eb0f57c73af3e85f152a1b29e5452",
+    "scenarios/native-image-result/runtime-old/package.json": "2db5a83d0a5af3f66b911e75c43a93bcc4e068833ce9042ea68a87eca3eb980f"
+  },
+  "acceptedCaptureDrivers": {
+    "2026.12.8": {
+      "originalReviewedFrozen": {
+        "scenarios/native-image-result/observe.mjs": "53d89ecb3522a8a2db9aedfff521beb923eb8eb77cdf96b4f6457a5077a516d4",
+        "scenarios/native-image-result/run.py": "06dc119872a4866df356e9576bb68491e4ef03b772e280bf71153047abac85d9",
+        "scenarios/native-image-result/test_native.py": "ed32f93a417dcd3c9b38294f9c9f6435e670aaccbb29c9ba6a9de5ad7079a5cf",
+        "scenarios/native-image-result/analyze.py": "14c9cca3f8cdaeb8492798855a3ed1a3c34b5b5e28b988913e762de48c1ed9cf",
+        "scenarios/native-image-result/qualify.py": "6a92e40a5bec4a2f91e228aad3c22dea44c1fbe3cacf409cd7155894c2f832bf",
+        "scenarios/native-image-result/install.sh": "9f728596e2938f49d2463673269f8257bd6c2adff35514c768270828a9b898af",
+        "scenarios/native-image-result/driver.mjs": "85965b7d65b13fc0006cb7791acb13e9283f1a4c9bad00e55a35f99938c8c1e2",
+        "scenarios/native-image-result/freeze.py": "906e2882b7a4f85bc24175fc59f16bc46087dfa035db35f119563344ef23def7",
+        "scenarios/native-image-result/storage.py": "55785938aa9955189b93dbf6823e59d48d6a93c56db7aaf7eab9a0a7a47fb35d",
+        "scenarios/native-image-result/README.md": "55faf78538fbdc9548d0d93f1213cb2fc1e43a92efc17c489da2715ce751dd3b",
+        "scenarios/native-image-result/runtime/package-lock.json": "97559e6ad447faff42ab80b8822f7d9511d808d9afb9a0bd2a5659aba2a2becd",
+        "scenarios/native-image-result/runtime/package.json": "cfff5d02c2047d660910ec2e0a434f2844c85c00ac963123027b5b363011a330",
+        "scenarios/native-image-result/runtime-old/package-lock.json": "fa93db499e1a3a1822aae9f075c79042b04eb0f57c73af3e85f152a1b29e5452",
+        "scenarios/native-image-result/runtime-old/package.json": "2db5a83d0a5af3f66b911e75c43a93bcc4e068833ce9042ea68a87eca3eb980f"
+      }
+    },
+    "2026.10.33": {
+      "originalReviewedFrozen": {
+        "scenarios/native-image-result/observe.mjs": "53d89ecb3522a8a2db9aedfff521beb923eb8eb77cdf96b4f6457a5077a516d4",
+        "scenarios/native-image-result/run.py": "06dc119872a4866df356e9576bb68491e4ef03b772e280bf71153047abac85d9",
+        "scenarios/native-image-result/test_native.py": "ed32f93a417dcd3c9b38294f9c9f6435e670aaccbb29c9ba6a9de5ad7079a5cf",
+        "scenarios/native-image-result/analyze.py": "14c9cca3f8cdaeb8492798855a3ed1a3c34b5b5e28b988913e762de48c1ed9cf",
+        "scenarios/native-image-result/qualify.py": "6a92e40a5bec4a2f91e228aad3c22dea44c1fbe3cacf409cd7155894c2f832bf",
+        "scenarios/native-image-result/install.sh": "9f728596e2938f49d2463673269f8257bd6c2adff35514c768270828a9b898af",
+        "scenarios/native-image-result/driver.mjs": "85965b7d65b13fc0006cb7791acb13e9283f1a4c9bad00e55a35f99938c8c1e2",
+        "scenarios/native-image-result/freeze.py": "906e2882b7a4f85bc24175fc59f16bc46087dfa035db35f119563344ef23def7",
+        "scenarios/native-image-result/storage.py": "55785938aa9955189b93dbf6823e59d48d6a93c56db7aaf7eab9a0a7a47fb35d",
+        "scenarios/native-image-result/README.md": "55faf78538fbdc9548d0d93f1213cb2fc1e43a92efc17c489da2715ce751dd3b",
+        "scenarios/native-image-result/runtime/package-lock.json": "97559e6ad447faff42ab80b8822f7d9511d808d9afb9a0bd2a5659aba2a2becd",
+        "scenarios/native-image-result/runtime/package.json": "cfff5d02c2047d660910ec2e0a434f2844c85c00ac963123027b5b363011a330",
+        "scenarios/native-image-result/runtime-old/package-lock.json": "fa93db499e1a3a1822aae9f075c79042b04eb0f57c73af3e85f152a1b29e5452",
+        "scenarios/native-image-result/runtime-old/package.json": "2db5a83d0a5af3f66b911e75c43a93bcc4e068833ce9042ea68a87eca3eb980f"
+      }
+    }
+  },
+  "acceptedCompatibilityDrivers": {
+    "reviewed-v2-before-portable-bundle": {
+      "scenarios/upgrade-gate/compatibility.py": "2bdb6a1d8d1bc0b0d9fe88029f8440ae42399a939eed7f0b3a838ecadec068cf",
+      "scenarios/upgrade-gate/source-profiles.json": "873deb142274aa3cd52fb7c0e60af508e9c97f3fdfdf041f7be4f3c7f03c8e64",
+      "scenarios/upgrade-gate/native-v1/run.py": "c0002a31c3d321df7b6f87ad9766582774a218197af0be203b5b94297f0b15d1",
+      "scenarios/upgrade-gate/native-v1/native_result.py": "e143d4520749cad7e4356910f7db33e6b44fc277e24175a47849a704fe4ca012"
+    }
+  }
+}
