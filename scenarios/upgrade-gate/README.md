@@ -1,7 +1,10 @@
-# Local upgrade gate — first delivery (not published)
+# Release-parameterized upgrade gate — image and widget rows
 
 Chief's row order is image-tool replay, scheduled widget, duplicated child results.
-Only **image-tool replay** is implemented. No second/third driver is launched.
+**Image-tool replay and scheduled-widget** are implemented, in that order.
+Child-result duplicates remain unimplemented/inconclusive; default full scope
+cannot pass yet. The image profile currently qualifies 2026.12.10 and the widget
+profile 2026.12.11. A newer release with changed sources is inconclusive, not fixed.
 This wrapper is additive: the existing public native driver/reviewer and their
 fixtures are hash-protected, not edited. Python3.10+/Bash, plus npm and compatible Node for a fresh
 capture: published2026.12.10 requires Node>=24.16.0<25 or>=26.1.0 (tested24.24.0). No real providers, credentials, production configuration or scheduler.
@@ -18,7 +21,7 @@ A complete `gate.json` follows `evidence.schema.json`; each row has `row.json`, 
 audit, source hashes and raw capture paths. Exit 1 for **any present/inconclusive**
 row. Exit 0 means every requested row qualified as fixed; partial mode still says
 `partial-image-only` and **never sets fullGatePass**. Default mode cannot pass
-until rows 2/3 are implemented; they emit not-implemented/inconclusive receipts.
+until row3 is implemented; it emits a not-implemented/inconclusive receipt.
 Argument/output-directory errors are usage failures (nonzero), not verdicts.
 
 ## Applicability is fail-closed
@@ -135,3 +138,25 @@ first and record before/after inventories. The original local v2 post-review
 inventory176 became175 when one generated npm debug log was retired; provider raw
 38 requests/38 responses and substantive receipts survived. No missing log was
 reconstructed, and that exception is not represented as all176 retained.
+
+## Scheduled-widget row
+
+The default gate attempts the real scheduled grant / ordinary chat fixture in both
+orders after image. `--review-widget CAPTURE` performs raw offline reanalysis;
+`--widget-cli CLI` can reuse a separately isolated package. A single shared runtime
+is reused serially when available. No production Gateway or scheduler is used.
+See [the widget qualification](widget-v1/README.md) and [date-safe driver](widget-v2/README.md).
+
+Reference 2026.12.11: four successful requests, both orders, all three system-block
+texts equal within each pair: widget `fixed`. Block2 marker-only changes are
+reported separately, not cache-cost evidence. Source/grant/trigger/session/tools
+mode and retained earlier user/assistant history must all qualify; setup or missing
+exercise is `inconclusive`. This does not test rendering or real-model behavior.
+At that release the image source is unreviewed and child unimplemented, so default
+output is `inconclusive / fixed / inconclusive`, exit1, **not a full gate pass**.
+
+The date-safe v2 driver schedules its isolated dormant job seven days ahead of the
+UTC capture clock, then uses real `cron.run(force)`; it has no December20 expiry.
+The frozen v1 driver and raw captures remain accepted by exact hash for offline
+reanalysis. No authority to drop a local patch is inferred; The operator's independent
+run and verdict close each delivery.

@@ -120,7 +120,7 @@ class CommandTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             out=Path(temp)/'new'
             release={'requested':'latest','resolved':resolved,'status':'resolved'}
-            with patch.object(g,'resolve_release',return_value=release), patch.object(g,'protected_check',return_value={'snapshot':True}), patch.object(g,'review_capture',return_value=review or {'verdict':'fixed','reasons':['test-only-qualified-fixture']}) as reader:
+            with patch.object(g,'resolve_release',return_value=release), patch.object(g,'protected_check',return_value={'snapshot':True}), patch.object(g,'review_capture',return_value=review or {'verdict':'fixed','reasons':['test-only-qualified-fixture']}) as reader, patch.object(g,'run_widget_row',return_value={'id':'scheduled-widget','implemented':True,'verdict':'inconclusive','reasons':['unit-test-not-run'],'evidencePath':'/unit/widget.json'}):
                 code=g.main(['--release','latest','--out',str(out),'--review-image',str(Path(temp)/'capture'),*extra])
             return code,json.loads((out/'gate.json').read_text()),reader.call_count
     def test_default_full_gate_cannot_pass_unimplemented_rows(self):
@@ -150,7 +150,7 @@ class CommandTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             out=Path(temp)/'out'
             with patch.object(g,'resolve_release',return_value={'requested':'2026.12.8','resolved':'2026.12.8','status':'resolved'}):
-                code=g.main(['--release','2026.12.8','--out',str(out),'--review-image',str(Path(temp)/'missing')])
+                code=g.main(['--release','2026.12.8','--out',str(out),'--review-image',str(Path(temp)/'missing'),'--first-row-only'])
             self.assertEqual(code,1);self.assertEqual(json.loads((out/'image-tool-replay/row.json').read_text())['verdict'],'inconclusive')
     def test_process_zero_cannot_make_missing_capture_fixed(self):
         with tempfile.TemporaryDirectory() as temp:

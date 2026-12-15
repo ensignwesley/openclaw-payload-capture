@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Additive fail-closed release gate. Only the image row is implemented.
+"""Additive fail-closed release gate. Image and scheduled-widget rows; child row is not implemented.
 
 Fresh supported captures must be run inside the caller's resource admission gate.
 Offline review reopens immutable raw evidence, never trusting driver exit zero.
@@ -23,6 +23,7 @@ sys.path.insert(0, str(NATIVE))
 from review import audit
 sys.path.insert(0,str(HERE))
 from compatibility import detect_runtime, install_runtime
+from widget_row import run_widget_row
 
 ROWS = ('image-tool-replay', 'scheduled-widget', 'child-result-duplicates')
 AUDIT_SCHEMA = 'native-image-additive-audit-v3'
@@ -310,6 +311,8 @@ def main(argv=None):
     p.add_argument('--out', required=True, type=Path, help='new evidence directory')
     p.add_argument('--first-row-only', action='store_true', help='PARTIAL gate: image only, never full three-row pass')
     p.add_argument('--review-image', type=Path, help='offline raw audit of existing capture; not a new Gateway run')
+    p.add_argument('--review-widget',type=Path,help='review retained stock scheduled-widget both-order capture')
+    p.add_argument('--widget-cli',type=Path,help='reuse an isolated actual-source-qualified runtime for widget row')
     p.add_argument('--image-cli',type=Path,help='reuse an isolated installed package; exact identity and actual source contract are verified before capture')
     p.add_argument('--image-fixture',type=Path,help='reuse unchanged frozen native image fixture; never tune scenario')
     p.add_argument('--image-source-dir', type=Path, help='retained published dist/source-chain files, checked against exact capability pins')
@@ -320,6 +323,7 @@ def main(argv=None):
     rowdir.mkdir()
     release = {'requested': a.release, 'resolved': None, 'status': 'unresolved'}
     image = {'verdict': 'inconclusive', 'reasons': ['not-run']}
+    cli=None
     try:
         release = resolve_release(a.release, out)
         version = release['resolved']
@@ -372,11 +376,19 @@ def main(argv=None):
     save(rowdir / 'row.json', image)
     rows = [image]
     if not a.first_row_only:
-        for name in ROWS[1:]:
-            path = out / (name + '.json')
-            row = {'id': name, 'implemented': False, 'verdict': 'inconclusive', 'reasons': ['not-implemented-first-delivery'], 'evidencePath': str(path)}
-            save(path, row)
-            rows.append(row)
+        if release.get('resolved'):
+            reuse=a.widget_cli.resolve() if a.widget_cli else cli
+            legacy_runtime=out/'native-run/runtime/node_modules/openclaw/openclaw.mjs'
+            if reuse is None and legacy_runtime.is_file():reuse=legacy_runtime
+            widget=run_widget_row(release['resolved'],out/'scheduled-widget',release,cli=reuse,review=a.review_widget)
+        else:
+            path=out/'scheduled-widget.json'
+            widget={'id':ROWS[1],'implemented':True,'verdict':'inconclusive','reasons':['release-unresolved'],'evidencePath':str(path)}
+            save(path,widget)
+        rows.append(widget)
+        path=out/(ROWS[2]+'.json')
+        child={'id':ROWS[2],'implemented':False,'verdict':'inconclusive','reasons':['not-implemented-row-three'],'evidencePath':str(path)}
+        save(path,child);rows.append(child)
     code = exit_code(rows)
     report = {'schema': 'openclaw-upgrade-gate-v1', 'scope': 'partial-image-only' if a.first_row_only else 'full-three-row-gate',
               'fullGatePass': not a.first_row_only and code == 0, 'release': release, 'rows': rows, 'exitCode': code,

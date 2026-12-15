@@ -1,0 +1,49 @@
+{
+  "schema": "scheduled-widget-source-profiles-v1",
+  "profiles": [
+    {
+      "id": "published-widget-grant-tools-12-11-v1",
+      "referenceRelease": "2026.12.11",
+      "sources": {
+        "openclaw-tools.registration-6Wu9wnR2.mjs": "0881683a448c069aa3825cf04ca419e55e16598f3b8245dee8deee0660a9846c",
+        "openclaw-tools-D4EH-eSh.mjs": "2916221fb62c0aba9053c89363025a4066a75f11f89649ff48e3a3230cdb4e5c",
+        "source-reply-delivery-mode-BSVlRVrm.mjs": "79adadc30ddb6a15bd6f9eb7e343e1d20e515fd64e68feaff5f8bdcc350444a0",
+        "system-prompt-config-CXoBT0Fr.mjs": "418a6e8a87506eaa3f225cac4fe8c377d3ece1f0e396298cbb2a5a1f3528813e",
+        "tool-surface-runtime-DlqhXhI6.mjs": "4d264395480f3b1b2f0d810c766e70beb0f1cc0beac9dd71ec093245e53a4bc5",
+        "tool-search-EeGxoByZ.mjs": "a846dee630170743886915bd4ea6ca7989325f50cbe543032c0bee1954928192",
+        "agent-tools.async-rg5jRIKS.mjs": "656c4dfb38800ba7b2020acc3498615a2244b7f4f9a9f6e1035c7a9fbdcb37cd",
+        "execution-context-registry-MyNB5pBG.mjs": "f73b82730136182060cc9afc9f61e26a3a5d45170649dc32956e61c521879ef5",
+        "tools-allow-BRbzED05.mjs": "9af4332e19d22c7115c4076cb87179728670097ea76c8d492c3636e984c4e7a8",
+        "run-executor.runtime-BXJ3386d.mjs": "d8aea03637af018969227a9698975b0c5e46deca0f93678abec447818800cbec",
+        "server-cron-Dgsiyte2.mjs": "003a65b4d71cc1b0865abedb97e59f87c711cb3b184694c084821b1d4da43bf2",
+        "execution-context-admission-W_Dm65-A.mjs": "10c560dd209240a3bec9c997c5f711cb7babcf16a645da90001bbc9120b90a86",
+        "agent-runner-run-params-D3kTlM3e.mjs": "a08ab2170c6e026074352e732c8def4dc8c19ffd033fecbd7f1a115168d04466"
+      },
+      "roles": {
+        "core widget registration policy": "openclaw-tools.registration-6Wu9wnR2.mjs",
+        "core stock widget factory": "openclaw-tools-D4EH-eSh.mjs",
+        "UI prompt render": "source-reply-delivery-mode-BSVlRVrm.mjs",
+        "embedded prompt UI callsite": "system-prompt-config-CXoBT0Fr.mjs",
+        "runtime tools mode selector": "tool-surface-runtime-DlqhXhI6.mjs",
+        "tools/directory catalog selectors": "tool-search-EeGxoByZ.mjs",
+        "runtime scheduled allowlist transport": "agent-tools.async-rg5jRIKS.mjs",
+        "scheduled execution context": "execution-context-registry-MyNB5pBG.mjs",
+        "cron payload toolsAllow selection": "tools-allow-BRbzED05.mjs",
+        "real scheduled occurrence executor": "run-executor.runtime-BXJ3386d.mjs",
+        "scheduler entrypoint": "server-cron-Dgsiyte2.mjs",
+        "admitted scheduled principal": "execution-context-admission-W_Dm65-A.mjs",
+        "scheduled run parameter propagation": "agent-runner-run-params-D3kTlM3e.mjs"
+      },
+      "entryPointSha256": "f59773629d9546b5c06aca6e97a566861b0ca976d07aa339af98b0331ce1936e",
+      "modeSelectorModule": "tool-surface-runtime-DlqhXhI6.mjs",
+      "modeSelectorExport": "i",
+      "mode": "tools",
+      "scheduledGrant": [
+        "*",
+        "show_widget"
+      ],
+      "requiredSession": "agent:main:main",
+      "qualification": "Only exact reviewed shipped stock widget/cron grant/selector/prompt contracts qualify; no plugin or arbitrary-version assumption."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+const [cli,capture]=process.argv.slice(2);
+const c=JSON.parse(fs.readFileSync(path.join(capture,'source-capability.json'),'utf8'));
+if(c.qualified!==true)throw new Error('unqualified widget source');
+const p=c.profile,file=path.join(path.dirname(cli),'dist',p.modeSelectorModule);
+if(createHash('sha256').update(fs.readFileSync(file)).digest('hex')!==p.sources[p.modeSelectorModule])throw new Error('source changed');
+const module=await import(pathToFileURL(file));
+const config=JSON.parse(fs.readFileSync(path.join(capture,'state/openclaw.json'),'utf8'));
+const result=module[p.modeSelectorExport]({config,model:{api:'anthropic-messages'}},false);
+const selected=result.selectedToolConfig;
+const proof={schema:'widget-tools-selector-v1',profile:p.id,version:c.version,module:p.modeSelectorModule,moduleSha256:p.sources[p.modeSelectorModule],configSha256:createHash('sha256').update(fs.readFileSync(path.join(capture,'state/openclaw.json'))).digest('hex'),mode:selected?.tools?.toolSearch?.mode,enabled:selected?.tools?.toolSearch?.enabled,codeMode:selected?.tools?.codeMode,qualified:selected?.tools?.toolSearch?.mode==='tools'&&selected?.tools?.toolSearch?.enabled===true&&selected?.tools?.codeMode===false};
+fs.writeFileSync(path.join(capture,'mode-selector.json'),JSON.stringify(proof,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify(proof));if(!proof.qualified)process.exitCode=1;
