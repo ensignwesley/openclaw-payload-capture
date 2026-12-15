@@ -120,7 +120,7 @@ class CommandTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             out=Path(temp)/'new'
             release={'requested':'latest','resolved':resolved,'status':'resolved'}
-            with patch.object(g,'resolve_release',return_value=release), patch.object(g,'protected_check',return_value={'snapshot':True}), patch.object(g,'review_capture',return_value=review or {'verdict':'fixed','reasons':['test-only-qualified-fixture']}) as reader, patch.object(g,'run_widget_row',return_value={'id':'scheduled-widget','implemented':True,'verdict':'inconclusive','reasons':['unit-test-not-run'],'evidencePath':'/unit/widget.json'}):
+            with patch.object(g,'resolve_release',return_value=release), patch.object(g,'protected_check',return_value={'snapshot':True}), patch.object(g,'review_capture',return_value=review or {'verdict':'fixed','reasons':['test-only-qualified-fixture']}) as reader, patch.object(g,'run_widget_row',return_value={'id':'scheduled-widget','implemented':True,'verdict':'inconclusive','reasons':['unit-test-not-run'],'evidencePath':'/unit/widget.json'}), patch.object(g,'run_child_row',return_value={'id':'child-result-duplicates','implemented':True,'verdict':'inconclusive','reasons':['unit-test-not-run'],'evidencePath':'/unit/child-result-duplicates/row.json'}):
                 code=g.main(['--release','latest','--out',str(out),'--review-image',str(Path(temp)/'capture'),*extra])
             return code,json.loads((out/'gate.json').read_text()),reader.call_count
     def test_default_full_gate_cannot_pass_unimplemented_rows(self):
@@ -280,7 +280,7 @@ class PortableFixtureTests(unittest.TestCase):
 class StrictContractTests(unittest.TestCase):
     def report(self,partial=False,fixed=False):
         names=g.ROWS[:1] if partial else g.ROWS
-        rows=[{'id':name,'implemented':True if fixed or i==0 else False,'verdict':'fixed' if fixed else 'present' if i==0 else 'inconclusive','reasons':['test-qualified' if fixed else 'test-scope'],'evidencePath':'/new/'+name+'.json'} for i,name in enumerate(names)]
+        rows=[{'id':name,'implemented':True if fixed or i==0 else False,'verdict':'fixed' if fixed else 'present' if i==0 else 'inconclusive','reasons':['test-qualified' if fixed else 'test-scope'],'evidencePath':('/new/child-result-duplicates/row.json' if name=='child-result-duplicates' else '/new/'+name+'.json')} for i,name in enumerate(names)]
         return {'schema':'openclaw-upgrade-gate-v1','scope':'partial-image-only' if partial else 'full-three-row-gate','fullGatePass':fixed and not partial,'release':{'requested':'2026.12.10','resolved':'2026.12.10','status':'resolved'},'rows':rows,'exitCode':0 if fixed else 1,'evidencePath':'/new/gate.json','externalProviderCalls':0,'qualification':'synthetic fixture only'}
     def invalid_reports(self):
         cases=[]
@@ -295,6 +295,7 @@ class StrictContractTests(unittest.TestCase):
         r=self.report(fixed=True);r['rows'][1]['implemented']=False;cases.append(('unimplemented-fixed',r))
         r=self.report();r['release']['status']='unresolved';cases.append(('unresolved-nonnull',r))
         r=self.report(True,True);r['release']={'requested':'latest','resolved':None,'status':'unresolved'};cases.append(('unresolved-fixed',r))
+        r=self.report();r['rows'][2]['evidencePath']='/new/child-result-duplicates.json';cases.append(('old-top-level-child-path',r))
         return cases
     def test_valid_producer_pass_combinations(self):
         for partial in (True,False):

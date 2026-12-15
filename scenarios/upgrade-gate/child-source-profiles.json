@@ -1,0 +1,51 @@
+{
+  "schema": "child-result-source-profiles-v1",
+  "profiles": [
+    {
+      "id": "published-two-child-requester-settle-12-11-v1",
+      "referenceRelease": "2026.12.11",
+      "sources": {
+        "sessions-spawn-tool-Bd7AuTiV.mjs": "0e2421e626d4e9c90fc4c29b06e5bcf61955acda1edbf1a99ec9e82bc42ed4c6",
+        "sessions-yield-tool-C0NdE_VQ.mjs": "ce5bf4ad5c9392b8b0abe0db344f3e64c1eedd01fef328ad1553dbaedffffdfd",
+        "subagent-announce.requester-settle-wake-DYgliE4J.mjs": "a564fd8149066348faf45c485d103ec3b16c4abff16e256df0cc013bab6a7550",
+        "subagent-announce-delivery-ZKkLtAaC.mjs": "96ba256d4d5e4c52548255185fc0f361be50183e4186a7a78f5519c0ccae48e3",
+        "subagent-announce-obligation-D118HRKq.mjs": "b3af5c92b988dd150f494ee2df6b8dfeb4d6fd2f1a3c7b8cc5bb792c3e108f95",
+        "subagent-announce-DFUY_qsr.mjs": "9a084687a15a2dcba6918dcb12b9b0589c9e802343c9d7a4506c98af977adbd5",
+        "subagent-announce-completion-delivery-BEAO0BNQ.mjs": "3c4e90231e3109742035232e6f60899969582fad50985a77e6c5e48b5ef9c034",
+        "subagent-registry-read-BaeFcWq8.mjs": "1f02d97c1a2850ebc70cffcef18b01923d26795a8f37e91caa6b809d8c7934eb",
+        "attempt-system-prompt-prepare-D1BT2mgF.mjs": "ca8fe4b8783913cba67bd2e1bea33db48f0674a56e70126ff2867ac7a286930e",
+        "user-turn-transcript.metadata-W_8vF35d.mjs": "5c7bf87db40bfa30e03ec0021d815925ff520784d9a89fa5acce3adb9d439649",
+        "input-provenance-B2R5BSud.mjs": "9189ccd1ecb662a7dc6f466556c6070d18ec37d2d2cd75d52775ceef79c2b4ce",
+        "agent-turn-service-Drje68dL.mjs": "4e38e33e906f838654f25714473bfea8573a2ee3435f21e9562bbae73fdc74ea",
+        "subagent-completion-DdCpzS5U.mjs": "e3cf71daa477b878e42c599ebbbc636210e43c7d2e35345f8459c3ef70718d65",
+        "tool-surface-runtime-DlqhXhI6.mjs": "4d264395480f3b1b2f0d810c766e70beb0f1cc0beac9dd71ec093245e53a4bc5",
+        "tool-search-EeGxoByZ.mjs": "a846dee630170743886915bd4ea6ca7989325f50cbe543032c0bee1954928192",
+        "requester-cron-authority-Bpsjoo_Q.mjs": "5496d531cb44a5deb841af53f106b624bfe445511b5b77e00bb75bf6b63c6e9b"
+      },
+      "roles": {
+        "real spawn tool": "sessions-spawn-tool-Bd7AuTiV.mjs",
+        "actual yield tool": "sessions-yield-tool-C0NdE_VQ.mjs",
+        "requester settle batch wake": "subagent-announce.requester-settle-wake-DYgliE4J.mjs",
+        "actual completion dispatch/admission": "subagent-announce-delivery-ZKkLtAaC.mjs",
+        "delivery obligation": "subagent-announce-obligation-D118HRKq.mjs",
+        "announce result construction": "subagent-announce-DFUY_qsr.mjs",
+        "requester completion delivery": "subagent-announce-completion-delivery-BEAO0BNQ.mjs",
+        "registry read/pending yield": "subagent-registry-read-BaeFcWq8.mjs",
+        "runtime pending result preview guard": "attempt-system-prompt-prepare-D1BT2mgF.mjs",
+        "completion envelope metadata": "user-turn-transcript.metadata-W_8vF35d.mjs",
+        "input provenance": "input-provenance-B2R5BSud.mjs",
+        "agent turn actual envelope admission": "agent-turn-service-Drje68dL.mjs",
+        "typed completion view": "subagent-completion-DdCpzS5U.mjs",
+        "tool surface selector": "tool-surface-runtime-DlqhXhI6.mjs",
+        "tool search dispatch": "tool-search-EeGxoByZ.mjs",
+        "requester yield authority": "requester-cron-authority-Bpsjoo_Q.mjs"
+      },
+      "entryPointSha256": "f59773629d9546b5c06aca6e97a566861b0ca976d07aa339af98b0331ce1936e",
+      "typedEnvelopesRequired": true,
+      "modeSelectorModule": "tool-surface-runtime-DlqhXhI6.mjs",
+      "modeSelectorExport": "i",
+      "mode": "tools",
+      "qualification": "Exact reviewed actual stock spawn/yield/requester-settle/envelope/registry/preview source and entrypoint only; no guessed version compatibility."
+    }
+  ]
+}

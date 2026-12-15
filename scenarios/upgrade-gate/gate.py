@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Additive fail-closed release gate. Image and scheduled-widget rows; child row is not implemented.
+"""Additive fail-closed release gate. Image, scheduled-widget and child-result rows with qualified evidence.
 
 Fresh supported captures must be run inside the caller's resource admission gate.
 Offline review reopens immutable raw evidence, never trusting driver exit zero.
@@ -24,6 +24,7 @@ from review import audit
 sys.path.insert(0,str(HERE))
 from compatibility import detect_runtime, install_runtime
 from widget_row import run_widget_row
+from child_row import run_child_row
 
 ROWS = ('image-tool-replay', 'scheduled-widget', 'child-result-duplicates')
 AUDIT_SCHEMA = 'native-image-additive-audit-v3'
@@ -293,6 +294,7 @@ def validate_contract(report):
         if not row['implemented'] and row['verdict']!='inconclusive':raise ValueError('unimplemented row cannot qualify')
         if not isinstance(row.get('reasons'),list) or not row['reasons'] or not all(isinstance(s,str) for s in row['reasons']):raise ValueError('missing row reasons')
         if not isinstance(row.get('evidencePath'),str) or not row['evidencePath']:raise ValueError('missing row evidence path')
+        if row['id']=='child-result-duplicates' and not row['evidencePath'].endswith('/child-result-duplicates/row.json'):raise ValueError('child evidence must use child-result-duplicates/row.json')
     all_fixed=all(r['verdict']=='fixed' for r in rows)
     if type(report.get('exitCode')) is not int or report['exitCode']!=(0 if all_fixed else 1):raise ValueError('exit code/verdict mismatch')
     expected_pass=scope=='full-three-row-gate' and all_fixed
@@ -311,6 +313,8 @@ def main(argv=None):
     p.add_argument('--out', required=True, type=Path, help='new evidence directory')
     p.add_argument('--first-row-only', action='store_true', help='PARTIAL gate: image only, never full three-row pass')
     p.add_argument('--review-image', type=Path, help='offline raw audit of existing capture; not a new Gateway run')
+    p.add_argument('--review-child',type=Path,help='review retained real two-child requester-settle capture')
+    p.add_argument('--child-cli',type=Path,help='reuse an isolated actual-source-qualified runtime for child row')
     p.add_argument('--review-widget',type=Path,help='review retained stock scheduled-widget both-order capture')
     p.add_argument('--widget-cli',type=Path,help='reuse an isolated actual-source-qualified runtime for widget row')
     p.add_argument('--image-cli',type=Path,help='reuse an isolated installed package; exact identity and actual source contract are verified before capture')
@@ -386,9 +390,17 @@ def main(argv=None):
             widget={'id':ROWS[1],'implemented':True,'verdict':'inconclusive','reasons':['release-unresolved'],'evidencePath':str(path)}
             save(path,widget)
         rows.append(widget)
-        path=out/(ROWS[2]+'.json')
-        child={'id':ROWS[2],'implemented':False,'verdict':'inconclusive','reasons':['not-implemented-row-three'],'evidencePath':str(path)}
-        save(path,child);rows.append(child)
+        if release.get('resolved'):
+            child_reuse=a.child_cli.resolve() if a.child_cli else reuse
+            widget_runtime=out/'scheduled-widget/installed-release/runtime/node_modules/openclaw/openclaw.mjs'
+            if child_reuse is None and widget_runtime.is_file():child_reuse=widget_runtime
+            child=run_child_row(release['resolved'],out/ROWS[2],release,cli=child_reuse,review=a.review_child)
+        else:
+            child_dir=out/ROWS[2];child_dir.mkdir()
+            path=child_dir/'row.json'
+            child={'id':ROWS[2],'implemented':True,'verdict':'inconclusive','reasons':['release-unresolved'],'evidencePath':str(path)}
+            save(path,child)
+        rows.append(child)
     code = exit_code(rows)
     report = {'schema': 'openclaw-upgrade-gate-v1', 'scope': 'partial-image-only' if a.first_row_only else 'full-three-row-gate',
               'fullGatePass': not a.first_row_only and code == 0, 'release': release, 'rows': rows, 'exitCode': code,

@@ -333,6 +333,22 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "child-result-duplicates"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidencePath": {
+                "pattern": "(^|/)child-result-duplicates/row\\.json$"
+              }
+            }
+          }
         }
       ]
     }
