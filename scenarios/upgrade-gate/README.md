@@ -2,15 +2,16 @@
 
 Chief's row order is image-tool replay, scheduled widget, duplicated child results.
 **Image-tool replay, scheduled-widget and child-result duplicates** are implemented,
-in that order. The image profile currently qualifies 2026.12.10; widget and child
-profiles qualify the prescribed 2026.12.11 fixtures. The remaining image12.11
-source qualification is open, so the reference common gate is not a full pass. A newer release with changed sources is inconclusive, not fixed.
+in that order. Reviewed image profiles cover the prescribed 2026.12.10 and
+2026.12.11 fixtures; widget and child profiles qualify 2026.12.11. The reference
+12.11 common gate is **present / fixed / fixed**, exit1 and fullGatePass=false,
+not a full pass. A newer release with changed sources is inconclusive, not fixed.
 This wrapper is additive: the existing public native driver/reviewer and their
 fixtures are hash-protected, not edited. Python3.10+/Bash, plus npm and compatible Node for a fresh
 capture: published2026.12.10 requires Node>=24.16.0<25 or>=26.1.0 (tested24.24.0). No real providers, credentials, production configuration or scheduler.
 
 ```
-./run-upgrade-gate --release latest --out /absolute/NEW_DIR
+./run-upgrade-gate --release 2026.12.11 --out /absolute/NEW_DIR
 ./run-upgrade-gate --release latest --first-row-only --out /absolute/NEW_PARTIAL_DIR
 ```
 
@@ -21,7 +22,7 @@ A complete `gate.json` follows `evidence.schema.json`; each row has `row.json`, 
 audit, source hashes and raw capture paths. Exit 1 for **any present/inconclusive**
 row. Exit 0 means every requested row qualified as fixed; partial mode still says
 `partial-image-only` and **never sets fullGatePass**. A common gate cannot pass while any requested row remains present or inconclusive.
-Reference12.11 reports inconclusive/fixed/fixed, exit1 and no fullGatePass.
+Reference12.11 reports present/fixed/fixed, exit1 and fullGatePass=false.
 Argument/output-directory errors are usage failures (nonzero), not verdicts.
 
 ## Applicability is fail-closed
@@ -31,7 +32,8 @@ The unchanged published native driver keeps its original **2026.12.8 and
 newer runtimes only after conservative inspection of the **actual installed
 published package**: package identity/version, entrypoint bytes, public Gateway
 export and all reviewed source-chain bytes must match a reviewed source profile.
-The profile inspected on 2026-12-13 is published **2026.12.10**: actual ordinary
+Reviewed published **2026.12.10** (December13) and **2026.12.11** (December15)
+source profiles both use the actual ordinary
 embedded initial replay cap 16,777,216 bytes / 10,000 events. The 1,600,000-byte
 settled-tool-finalization cap at this fixture's 200k budget is a separate operation
 and is not substituted for ordinary initial replay.
@@ -152,8 +154,11 @@ texts equal within each pair: widget `fixed`. Block2 marker-only changes are
 reported separately, not cache-cost evidence. Source/grant/trigger/session/tools
 mode and retained earlier user/assistant history must all qualify; setup or missing
 exercise is `inconclusive`. This does not test rendering or real-model behavior.
-At that release the image source remains unreviewed; with the child row below,
-default output is `inconclusive / fixed / fixed`, exit1, **not a full gate pass**.
+The reviewed image12.11 fixture is `present`: source/history loss with the real
+initial guard exercised and low synthetic usage. With the child row below,
+default output is `present / fixed / fixed`, exit1, **not a full gate pass**.
+Fake usage can affect scheduling; synthetic no-observed-compaction evidence is
+not a real-provider, tokenizer, cache-cost or general release guarantee.
 
 The date-safe v2 driver schedules its isolated dormant job seven days ahead of the
 UTC capture clock, then uses real `cron.run(force)`; it has no December20 expiry.
@@ -178,4 +183,5 @@ cases. `gate.json` remains the single gate summary. `--review-child CAPTURE` rea
 retained evidence and `--child-cli CLI` can reuse an isolated package. All rows use
 one release and serial runtime reuse; `--first-row-only` remains image-only.
 Chief accepted rows1&2 as delivered; this new child row still needs his independent
-execution/verdict. Image12.11 is not qualified merely by completing child work.
+execution/verdict. Image12.11 qualification comes from the independently reviewed
+actual-source/unchanged-image fixture, not merely from completing child work.

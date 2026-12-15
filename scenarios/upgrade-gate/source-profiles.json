@@ -44,6 +44,50 @@
       "entryPointSha256": "f59773629d9546b5c06aca6e97a566861b0ca976d07aa339af98b0331ce1936e",
       "publicGatewayExport": "./dist/plugin-sdk/gateway-runtime.js",
       "qualification": "Only exact reviewed shipped source-chain and entry-point bytes qualify, independent of a version-label allowlist. Changed/missing owners fail closed before synthetic capture."
+    },
+    {
+      "id": "published-native-initial16m-v12-11-source-v1",
+      "reviewedReferenceRelease": "2026.12.11",
+      "operation": "embedded normal initial replay (not settled-tool-finalization or Agents API)",
+      "initialMaxBytes": 16777216,
+      "settledMaxBytesAtFixtureBudget": 1600000,
+      "maxEvents": 10000,
+      "contextWindow": 200000,
+      "selectorModule": "session-model-context-read-BIsKK67w.mjs",
+      "selectorExport": "r",
+      "sources": {
+        "session-context-limits-D1a4_HcE.mjs": "ee2f48c3ace0239a947a5aed67e9679456048ef15219a2da4c61067a4520b808",
+        "attempt-B1i5Lxq7.mjs": "ec6e38efefa2eeb7e6c5c0f26512622672a7bfbf3b184abb013f5576cc741c4b",
+        "tool-send-receipts-exmHlNlq.mjs": "e593d1cedb65427f61b4fc91e2b98c6dde3aec830b61aa2234967dfdf782e9a5",
+        "session-manager-C0TKO5fd.mjs": "8ee9fcdfab9da8779e73c1430e7c2ecbdfb814ad33b20a0509b6f85a3bd77558",
+        "session-manager-incognito-D6eK-Z_X.mjs": "be926fa5f777ca714168f199ee089435694890bbcda5f0cf0561eef94ee6abed",
+        "session-transcript-context-read-iS1yKDpX.mjs": "58e3249835cc011a21ce93c5b7d5b603757af3861d2e3ffa9a22b98190959a93",
+        "session-transcript-hydration-4Qtb9N7t.mjs": "13185b6a6121db35a304d26dc79ce363fbb12767258a3ac5123b1c3114450ccc",
+        "session-actor-memory-owner-C02DctYX.mjs": "e7f79d75f4a45b0115446b36fdf2ee7c8cb97ea9476c86e1dbb0e600bdc6f208",
+        "session-actor-bounded-history-nbvtWaEG.mjs": "2e4e181d691cf4ea7cfd602cede408f9ca60b9f139dd2e9016f55adb08a6844c",
+        "session-bounded-context-selection-CSvZkdUR.mjs": "1995ef56dcee8cebfa59a1cbc9a1a8f4d02a75ecddb5dd28051f78539ef9ce7d",
+        "session-model-context-read-BIsKK67w.mjs": "6df9548fdc2a565a9d0bab1926743525b184f7618c70e6c6d44c86c9329a3f83",
+        "tools-Bwkezo15.mjs": "6bc1e0a46f727cbbbc639110c5dff8e7037e30c7389133194cb56a45fc6d997e",
+        "plugin-sdk/gateway-runtime.js": "3debd8274cf6ef613868ba0d9edf5eafbb3fd0b6f9ecf0298383f245a1c8e52b"
+      },
+      "roles": {
+        "initial bounds (normal16MiB vs settled1.6MB)": "session-context-limits-D1a4_HcE.mjs",
+        "embedded initial session open callsite": "attempt-B1i5Lxq7.mjs",
+        "createAgentSession initial-context read": "tool-send-receipts-exmHlNlq.mjs",
+        "SessionManager initial bounded read": "session-manager-C0TKO5fd.mjs",
+        "SessionManager async/incognito owner": "session-manager-incognito-D6eK-Z_X.mjs",
+        "durable/actor model context routing": "session-transcript-context-read-iS1yKDpX.mjs",
+        "hydration bounds routing": "session-transcript-hydration-4Qtb9N7t.mjs",
+        "resident actor model context": "session-actor-memory-owner-C02DctYX.mjs",
+        "resident bounded history": "session-actor-bounded-history-nbvtWaEG.mjs",
+        "bounded row selection": "session-bounded-context-selection-CSvZkdUR.mjs",
+        "model context selector/projector": "session-model-context-read-BIsKK67w.mjs",
+        "stock read image acquisition/tool definition": "tools-Bwkezo15.mjs",
+        "public CLI Gateway client exports": "plugin-sdk/gateway-runtime.js"
+      },
+      "entryPointSha256": "f59773629d9546b5c06aca6e97a566861b0ca976d07aa339af98b0331ce1936e",
+      "publicGatewayExport": "./dist/plugin-sdk/gateway-runtime.js",
+      "qualification": "Only exact reviewed shipped source-chain and entry-point bytes qualify, independent of a version-label allowlist. Changed/missing owners fail closed before synthetic capture."
     }
   ]
 }

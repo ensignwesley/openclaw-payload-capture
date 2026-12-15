@@ -107,6 +107,12 @@
       "scenarios/upgrade-gate/source-profiles.json": "873deb142274aa3cd52fb7c0e60af508e9c97f3fdfdf041f7be4f3c7f03c8e64",
       "scenarios/upgrade-gate/native-v1/run.py": "c0002a31c3d321df7b6f87ad9766582774a218197af0be203b5b94297f0b15d1",
       "scenarios/upgrade-gate/native-v1/native_result.py": "e143d4520749cad7e4356910f7db33e6b44fc277e24175a47849a704fe4ca012"
+    },
+    "published-portable-bundle-through-row3-23d8805": {
+      "scenarios/upgrade-gate/compatibility.py": "2bdb6a1d8d1bc0b0d9fe88029f8440ae42399a939eed7f0b3a838ecadec068cf",
+      "scenarios/upgrade-gate/source-profiles.json": "873deb142274aa3cd52fb7c0e60af508e9c97f3fdfdf041f7be4f3c7f03c8e64",
+      "scenarios/upgrade-gate/native-v1/run.py": "9451a23f3ec285228bdb96281caee5540925c68c2c7b00e056700684c61288eb",
+      "scenarios/upgrade-gate/native-v1/native_result.py": "e143d4520749cad7e4356910f7db33e6b44fc277e24175a47849a704fe4ca012"
     }
   }
 }
